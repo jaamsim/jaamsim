@@ -229,8 +229,7 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		return editableText.getText();
 	}
 
-	@Override
-	public void acceptEdits() {
+	private void acceptEdits() {
 		editableText.acceptEdits();
 		KeywordIndex kw = KeywordIndex.formatArgs("Format", getText());
 		try {
@@ -243,8 +242,7 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		}
 	}
 
-	@Override
-	public void cancelEdits() {
+	private void cancelEdits() {
 		editableText.cancelEdits();
 	}
 
@@ -253,7 +251,6 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		return editableText.isEditMode();
 	}
 
-	@Override
 	public void setEditMode(boolean bool) {
 		editableText.setEditMode(bool);
 	}
@@ -283,8 +280,7 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		editableText.deleteSelection();
 	}
 
-	@Override
-	public int handleEditKeyPressed(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
+	private int handleEditKeyPressed(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		if (keyChar == '\'') {
 			GUIListener gui = getJaamSimModel().getGUIListener();
 			if (gui != null)
@@ -294,8 +290,7 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		return editableText.handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
 	}
 
-	@Override
-	public int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
+	private int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		return editableText.handleEditKeyReleased(keyCode, keyChar, shift, control, alt);
 	}
 

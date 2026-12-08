@@ -128,18 +128,15 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		return editableText.getText();
 	}
 
-	@Override
 	public void acceptEdits() {
 		editableText.acceptEdits();
 	}
 
-	@Override
 	public void cancelEdits() {
 		editableText.cancelEdits();
 	}
 
-	@Override
-	public int handleEditKeyPressed(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
+	private int handleEditKeyPressed(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		if (keyChar == '\'') {
 			GUIListener gui = getJaamSimModel().getGUIListener();
 			if (gui != null)
@@ -149,8 +146,7 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		return editableText.handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
 	}
 
-	@Override
-	public int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
+	private int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		return editableText.handleEditKeyReleased(keyCode, keyChar, shift, control, alt);
 	}
 
@@ -175,16 +171,15 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 
 		// If not in edit mode, apply the normal action for the keystroke
 		if (!isEditMode()) {
-			boolean ret = super.handleKeyPressed(keyCode, keyChar, shift, control, alt);
-			return ret;
+			return super.handleKeyPressed(keyCode, keyChar, shift, control, alt);
 		}
 
 		// If in edit mode, the apply the keystroke to the text
 		int result = handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
-		if (result == Editable.ACCEPT_EDITS) {
+		if (result == EditableText.ACCEPT_EDITS) {
 			acceptEdits();
 		}
-		else if (result == Editable.CANCEL_EDITS) {
+		else if (result == EditableText.CANCEL_EDITS) {
 			cancelEdits();
 		}
 		return true;
@@ -298,7 +293,6 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		return editableText.isEditMode();
 	}
 
-	@Override
 	public void setEditMode(boolean bool) {
 		editableText.setEditMode(bool);
 	}

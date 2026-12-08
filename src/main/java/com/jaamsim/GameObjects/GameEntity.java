@@ -48,8 +48,7 @@ public abstract class GameEntity extends DisplayEntity {
 		}
 
 		// Otherwise perform the normal action for the key
-		boolean ret = super.handleKeyPressed(keyCode, keyChar, shift, control, alt);
-		return ret;
+		return super.handleKeyPressed(keyCode, keyChar, shift, control, alt);
 	}
 
 	@Override

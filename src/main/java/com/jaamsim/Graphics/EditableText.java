@@ -16,7 +16,16 @@
  */
 package com.jaamsim.Graphics;
 
-public interface EditableText extends Editable {
+public interface EditableText {
+	public static final int ACCEPT_EDITS = 1;
+	public static final int CONTINUE_EDITS = 0;
+	public static final int CANCEL_EDITS = -1;
+
+	/**
+	 * Returns whether edit mode is set.
+	 * @return true if in edit mode
+	 */
+	public boolean isEditMode();
 
 	/**
 	 * Assigns the present text.

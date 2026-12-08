@@ -161,7 +161,7 @@ public class EntityLabel extends TextBasics {
 			super.acceptEdits();
 		}
 		catch (Exception e) {
-			super.cancelEdits();
+			cancelEdits();
 			gui.invokeErrorDialogBox("Input Error", e.getMessage());
 		}
 	}

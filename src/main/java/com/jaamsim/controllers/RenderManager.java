@@ -54,7 +54,7 @@ import com.jaamsim.DisplayModels.DisplayModel;
 import com.jaamsim.GameObjects.GameEntity;
 import com.jaamsim.Graphics.DirectedEntity;
 import com.jaamsim.Graphics.DisplayEntity;
-import com.jaamsim.Graphics.Editable;
+import com.jaamsim.Graphics.EditableText;
 import com.jaamsim.Graphics.EntityLabel;
 import com.jaamsim.Graphics.OverlayEntity;
 import com.jaamsim.Graphics.Region;
@@ -2223,7 +2223,7 @@ public class RenderManager implements DragSourceListener {
 		final boolean alt = e.isAltDown();
 
 		// Selected entity in edit mode
-		if (selectedEntity instanceof Editable && ((Editable) selectedEntity).isEditMode()) {
+		if (selectedEntity instanceof EditableText && ((EditableText) selectedEntity).isEditMode()) {
 			if (!rm.isSingleEntitySelected())
 				return false;
 			selectedEntity.handleKeyPressed(keyCode, keyChar, shift, control, alt);

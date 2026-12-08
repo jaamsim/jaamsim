@@ -45,7 +45,6 @@ public class EditableTextDelegate implements EditableText {
 		return text;
 	}
 
-	@Override
 	public void setEditMode(boolean bool) {
 		if (bool == editMode)
 			return;
@@ -66,12 +65,10 @@ public class EditableTextDelegate implements EditableText {
 		return editMode;
 	}
 
-	@Override
 	public void acceptEdits() {
 		setEditMode(false);
 	}
 
-	@Override
 	public void cancelEdits() {
 		text = initText;
 		setEditMode(false);
@@ -91,7 +88,6 @@ public class EditableTextDelegate implements EditableText {
 		numSelected = num;
 	}
 
-	@Override
 	public int handleEditKeyPressed(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 
 		int ret = CONTINUE_EDITS;
@@ -218,7 +214,6 @@ public class EditableTextDelegate implements EditableText {
 		return ret;
 	}
 
-	@Override
 	public int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		return CONTINUE_EDITS;
 	}
