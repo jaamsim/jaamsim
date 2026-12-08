@@ -136,16 +136,6 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		editableText.cancelEdits();
 	}
 
-	private int handleEditKeyPressed(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
-		if (keyChar == '\'') {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", Input.INP_ERR_QUOTE);
-			return CONTINUE_EDITS;
-		}
-		return editableText.handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
-	}
-
 	private int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		return editableText.handleEditKeyReleased(keyCode, keyChar, shift, control, alt);
 	}
@@ -175,7 +165,13 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		}
 
 		// If in edit mode, the apply the keystroke to the text
-		int result = handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
+		if (keyChar == '\'') {
+			GUIListener gui = getJaamSimModel().getGUIListener();
+			if (gui != null)
+				gui.invokeErrorDialogBox("Input Error", Input.INP_ERR_QUOTE);
+			return true;
+		}
+		int result = editableText.handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
 		if (result == EditableText.ACCEPT_EDITS) {
 			acceptEdits();
 		}
