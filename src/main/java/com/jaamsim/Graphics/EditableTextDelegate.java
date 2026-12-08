@@ -214,10 +214,6 @@ public class EditableTextDelegate implements EditableText {
 		return ret;
 	}
 
-	public int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
-		return CONTINUE_EDITS;
-	}
-
 	@Override
 	public void setInsertPosition(int pos, boolean shift) {
 		if (shift)

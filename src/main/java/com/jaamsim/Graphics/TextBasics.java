@@ -136,10 +136,6 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		editableText.cancelEdits();
 	}
 
-	private int handleEditKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
-		return editableText.handleEditKeyReleased(keyCode, keyChar, shift, control, alt);
-	}
-
 	@Override
 	public void setInsertPosition(int pos, boolean shift) {
 		editableText.setInsertPosition(pos, shift);
@@ -184,7 +180,6 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 	@Override
 	public void handleKeyReleased(int keyCode, char keyChar, boolean shift, boolean control, boolean alt) {
 		if (isEditMode()) {
-			handleEditKeyReleased(keyCode, keyChar, shift, control, alt);
 			return;
 		}
 		super.handleKeyReleased(keyCode, keyChar, shift, control, alt);
