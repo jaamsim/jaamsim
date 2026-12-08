@@ -86,7 +86,6 @@ public class InputValue extends TextBasics implements SampleProvider {
 			setText(valInput.getValueString());
 		if (valInput.isDefault())
 			setText(valInput.getDefaultString(getJaamSimModel()));
-		suppressUpdate = false;
 	}
 
 	private void setUnitType(Class<? extends Unit> ut) {
@@ -105,6 +104,9 @@ public class InputValue extends TextBasics implements SampleProvider {
 			GUIListener gui = getJaamSimModel().getGUIListener();
 			if (gui != null)
 				gui.invokeErrorDialogBox("Input Error", e.getMessage());
+
+		}
+		finally {
 			suppressUpdate = false;
 		}
 	}
