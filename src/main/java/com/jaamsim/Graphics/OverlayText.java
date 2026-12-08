@@ -315,7 +315,6 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		// If F2 is pressed, set edit mode
 		if (keyCode == KeyEvent.VK_F2) {
 			setEditMode(true);
-			RenderManager.redraw();
 			return true;
 		}
 
@@ -333,7 +332,6 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 		else if (result == CANCEL_EDITS) {
 			cancelEdits();
 		}
-		RenderManager.redraw();
 		return true;
 	}
 

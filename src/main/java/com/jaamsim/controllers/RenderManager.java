@@ -2227,6 +2227,7 @@ public class RenderManager implements DragSourceListener {
 			if (!rm.isSingleEntitySelected())
 				return false;
 			selectedEntity.handleKeyPressed(keyCode, keyChar, shift, control, alt);
+			RenderManager.redraw();
 			return true;
 		}
 

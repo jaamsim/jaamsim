@@ -170,7 +170,6 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		// If F2 is pressed, set edit mode
 		if (keyCode == KeyEvent.VK_F2) {
 			setEditMode(true);
-			RenderManager.redraw();
 			return true;
 		}
 
@@ -188,7 +187,6 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 		else if (result == Editable.CANCEL_EDITS) {
 			cancelEdits();
 		}
-		RenderManager.redraw();
 		return true;
 	}
 
