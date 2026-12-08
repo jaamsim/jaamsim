@@ -25,7 +25,6 @@ public interface GUIListener {
 	public void updateInputEditor(Entity ent);
 	public void updateAll();
 	public void deleteEntity(Entity ent);
-	public void renameEntity(Entity ent, String newName);
 	public void createWindow(View v);
 	public void closeWindow(View v);
 	public void allowResizing(boolean bool);

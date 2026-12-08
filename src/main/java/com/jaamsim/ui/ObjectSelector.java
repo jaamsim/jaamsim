@@ -498,7 +498,7 @@ public class ObjectSelector extends FrameBox {
 				localName = names[names.length - 1];
 			}
 			try {
-				GUIFrame.getInstance().renameEntity(currentEntity, localName);
+				currentEntity.getJaamSimModel().renameLocalname(currentEntity, localName);
 			}
 			catch (Exception err) {
 				GUIFrame.showErrorDialog("Input Error", err.getMessage());

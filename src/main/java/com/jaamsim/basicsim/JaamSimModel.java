@@ -29,6 +29,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.prefs.Preferences;
 
 import com.jaamsim.Commands.Command;
+import com.jaamsim.Commands.KeywordCommand;
 import com.jaamsim.ProbabilityDistributions.RandomStreamUser;
 import com.jaamsim.Samples.SampleExpression;
 import com.jaamsim.StringProviders.StringProvExpression;
@@ -1006,6 +1007,13 @@ public class JaamSimModel implements EventTimeListener {
 		if (gui != null) {
 			gui.updateObjectSelector(ent);
 		}
+	}
+
+	public void renameLocalname(Entity ent, String localName) {
+		if (ent.getLocalName().equals(localName))
+			return;
+		KeywordIndex kw = KeywordIndex.formatArgs("Name", localName);
+		storeAndExecute(new KeywordCommand(ent, kw));
 	}
 
 	private void validateEntList() {

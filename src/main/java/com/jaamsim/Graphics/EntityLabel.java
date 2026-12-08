@@ -157,7 +157,7 @@ public class EntityLabel extends TextBasics {
 			// Rename both the target entity and the label
 			Entity ent = getTarget();
 			String localName = getText();
-			gui.renameEntity(ent, localName);
+			ent.getJaamSimModel().renameLocalname(ent, localName);
 			super.acceptEdits();
 		}
 		catch (Exception e) {

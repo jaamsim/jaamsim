@@ -3460,19 +3460,6 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 		}
 	}
 
-	/**
-	 * Assigns a new name to the given entity.
-	 * @param ent - entity to be renamed
-	 * @param localName - new local name for the entity
-	 */
-	@Override
-	public void renameEntity(Entity ent, String localName) {
-		if (ent.getLocalName().equals(localName))
-			return;
-		KeywordIndex kw = KeywordIndex.formatArgs("Name", localName);
-		ent.getJaamSimModel().storeAndExecute(new KeywordCommand(ent, kw));
-	}
-
 	@Override
 	public void deleteEntity(Entity ent) {
 		JaamSimModel sim = ent.getJaamSimModel();
