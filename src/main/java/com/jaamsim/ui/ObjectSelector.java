@@ -548,7 +548,6 @@ public class ObjectSelector extends FrameBox {
 
 			try {
 				GUIFrame.getInstance().deleteEntity(currentEntity);
-				FrameBox.setSelectedEntity(null, false);
 			}
 			catch (ErrorException err) {
 				GUIFrame.invokeErrorDialog("User Error", err.getMessage());

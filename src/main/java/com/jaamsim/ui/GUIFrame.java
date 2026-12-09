@@ -3533,6 +3533,7 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 
 		// Execute the delete command
 		sim.storeAndExecute(new DeleteCommand(ent));
+		FrameBox.setSelectedEntity(null, false);
 
 		// Option to delete the DisplayModel if it is unused
 		if (ent instanceof DisplayEntity) {
@@ -4882,7 +4883,6 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 		}
 		try {
 			deleteEntity(ent);
-			FrameBox.setSelectedEntity(null, false);
 		}
 		catch (ErrorException e) {
 			GUIFrame.showErrorDialog("User Error", e.getMessage());

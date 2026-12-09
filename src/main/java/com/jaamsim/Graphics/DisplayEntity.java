@@ -62,7 +62,6 @@ import com.jaamsim.render.DisplayModelBinding;
 import com.jaamsim.render.RenderUtils;
 import com.jaamsim.render.VisibilityInfo;
 import com.jaamsim.ui.DragAndDropable;
-import com.jaamsim.ui.FrameBox;
 import com.jaamsim.units.AngleUnit;
 import com.jaamsim.units.DimensionlessUnit;
 import com.jaamsim.units.DistanceUnit;
@@ -1248,7 +1247,6 @@ public class DisplayEntity extends Entity implements DragAndDropable {
 				return;
 			try {
 				gui.deleteEntity(this);
-				FrameBox.setSelectedEntity(null, false);
 			}
 			catch (ErrorException e) {
 				gui.invokeErrorDialogBox("User Error", e.getMessage());
