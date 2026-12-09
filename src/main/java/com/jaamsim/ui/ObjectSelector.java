@@ -46,7 +46,6 @@ import javax.swing.tree.TreeSelectionModel;
 import com.jaamsim.DisplayModels.IconModel;
 import com.jaamsim.basicsim.Entity;
 import com.jaamsim.basicsim.EntityIterator;
-import com.jaamsim.basicsim.ErrorException;
 import com.jaamsim.basicsim.JaamSimModel;
 import com.jaamsim.basicsim.ObjectType;
 import com.jaamsim.basicsim.Simulation;
@@ -546,12 +545,7 @@ public class ObjectSelector extends FrameBox {
 			if (e.getKeyCode() != KeyEvent.VK_DELETE)
 				return;
 
-			try {
-				GUIFrame.getInstance().deleteEntity(currentEntity);
-			}
-			catch (ErrorException err) {
-				GUIFrame.invokeErrorDialog("User Error", err.getMessage());
-			}
+			GUIFrame.getInstance().deleteAction(currentEntity);
 		}
 
 		@Override
