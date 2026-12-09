@@ -612,7 +612,7 @@ public class ContextMenu {
 					String msg = String.format("The saved SubModel file contains the following "
 							+ "external references: %s", refList);
 					Log.logLine(msg);
-					GUIFrame.getInstance().invokeErrorDialogBox("Warning", msg);
+					GUIFrame.invokeErrorDialog("Warning", msg);
 				}
 			}
 		} );

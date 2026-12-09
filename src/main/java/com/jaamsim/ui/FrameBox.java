@@ -178,7 +178,7 @@ public class FrameBox extends OSFixJFrame {
 				selectedEntity.handleSelectionLost();
 			}
 			catch (Exception err) {
-				GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+				GUIFrame.invokeErrorDialog("User Error", err.getMessage());
 			}
 		}
 

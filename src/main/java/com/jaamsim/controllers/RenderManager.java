@@ -2230,7 +2230,7 @@ public class RenderManager implements DragSourceListener {
 				selectedEntity.handleKeyPressed(keyCode, keyChar, shift, control, alt);
 			}
 			catch (Exception err) {
-				GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+				GUIFrame.invokeErrorDialog("User Error", err.getMessage());
 			}
 			RenderManager.redraw();
 			return true;
@@ -2311,7 +2311,7 @@ public class RenderManager implements DragSourceListener {
 					bool = bool || ent.handleKeyPressed(keyCode, keyChar, shift, control, alt);
 				}
 				catch (Exception err) {
-					GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+					GUIFrame.invokeErrorDialog("User Error", err.getMessage());
 				}
 			}
 			return bool;
@@ -2326,7 +2326,7 @@ public class RenderManager implements DragSourceListener {
 					bool = bool || gEnt.handleKeyPressed(keyCode, keyChar, shift, control, alt);
 				}
 				catch (Exception err) {
-					GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+					GUIFrame.invokeErrorDialog("User Error", err.getMessage());
 				}
 			}
 		}
@@ -2349,7 +2349,7 @@ public class RenderManager implements DragSourceListener {
 				ent.handleKeyReleased(keyCode, keyChar, shift, control, alt);
 			}
 			catch (Exception err) {
-				GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+				GUIFrame.invokeErrorDialog("User Error", err.getMessage());
 			}
 		}
 	}

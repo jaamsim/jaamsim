@@ -567,7 +567,7 @@ public class ObjectSelector extends FrameBox {
 					GUIFrame.getJaamSimModel().redoOrRepeat(currentEntity);
 				}
 				catch (Exception ex) {
-					GUIFrame.getInstance().invokeErrorDialogBox("Input Error", ex.getMessage());
+					GUIFrame.invokeErrorDialog("Input Error", ex.getMessage());
 				}
 				GUIFrame.updateUI();
 			}
@@ -582,7 +582,7 @@ public class ObjectSelector extends FrameBox {
 					GUIFrame.getJaamSimModel().repeat(currentEntity);
 				}
 				catch (Exception ex) {
-					GUIFrame.getInstance().invokeErrorDialogBox("Input Error", ex.getMessage());
+					GUIFrame.invokeErrorDialog("Input Error", ex.getMessage());
 				}
 				GUIFrame.updateUI();
 			}

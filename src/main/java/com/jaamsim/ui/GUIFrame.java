@@ -723,7 +723,7 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 					GUIFrame.getJaamSimModel().redoOrRepeat(selectedEntity);
 				}
 				catch (Exception ex) {
-					GUIFrame.getInstance().invokeErrorDialogBox("Input Error", ex.getMessage());
+					GUIFrame.invokeErrorDialog("Input Error", ex.getMessage());
 				}
 				GUIFrame.updateUI();
 			}
@@ -745,7 +745,7 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 					GUIFrame.getJaamSimModel().repeat(selectedEntity);
 				}
 				catch (Exception ex) {
-					GUIFrame.getInstance().invokeErrorDialogBox("Input Error", ex.getMessage());
+					GUIFrame.invokeErrorDialog("Input Error", ex.getMessage());
 				}
 				GUIFrame.updateUI();
 			}
@@ -3571,7 +3571,7 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 					GUIFrame.getJaamSimModel().repeat(selectedEntity);
 				}
 				catch (Exception ex) {
-					GUIFrame.getInstance().invokeErrorDialogBox("Input Error", ex.getMessage());
+					GUIFrame.invokeErrorDialog("Input Error", ex.getMessage());
 				}
 				GUIFrame.updateUI();
 			}
@@ -3586,7 +3586,7 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 					GUIFrame.getJaamSimModel().redoOrRepeat(selectedEntity);
 				}
 				catch (Exception ex) {
-					GUIFrame.getInstance().invokeErrorDialogBox("Input Error", ex.getMessage());
+					GUIFrame.invokeErrorDialog("Input Error", ex.getMessage());
 				}
 				GUIFrame.updateUI();
 			}
@@ -5563,11 +5563,6 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 
 	public static void showErrorDialog(String title, String message) {
 		GUIFrame.showErrorDialog(title, "", -1, "", message, "");
-	}
-
-	@Override
-	public void invokeErrorDialogBox(String title, String msg) {
-		GUIFrame.invokeErrorDialog(title, msg);
 	}
 
 	/**

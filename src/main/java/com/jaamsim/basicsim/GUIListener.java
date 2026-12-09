@@ -19,7 +19,6 @@ package com.jaamsim.basicsim;
 import com.jaamsim.Graphics.View;
 
 public interface GUIListener {
-	public void invokeErrorDialogBox(String title, String msg);
 	public void updateObjectSelector(Entity ent);
 	public void updateModelBuilder();
 	public void updateInputEditor(Entity ent);
