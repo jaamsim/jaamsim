@@ -23,7 +23,6 @@ import com.jaamsim.BooleanProviders.BooleanProvInput;
 import com.jaamsim.Commands.KeywordCommand;
 import com.jaamsim.StringProviders.StringProvInput;
 import com.jaamsim.basicsim.Entity;
-import com.jaamsim.basicsim.GUIListener;
 import com.jaamsim.input.EntityInput;
 import com.jaamsim.input.Input;
 import com.jaamsim.input.InputAgent;
@@ -164,14 +163,7 @@ public class Text extends TextBasics {
 		}
 		KeywordIndex[] kws = new KeywordIndex[kwList.size()];
 		kwList.toArray(kws);
-		try {
-			getJaamSimModel().storeAndExecute(new KeywordCommand(this, kws));
-		}
-		catch (Exception e) {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", e.getMessage());
-		}
+		getJaamSimModel().storeAndExecute(new KeywordCommand(this, kws));
 	}
 
 	public String getRenderText(double simTime) {

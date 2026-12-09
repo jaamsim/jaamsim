@@ -173,8 +173,14 @@ public class FrameBox extends OSFixJFrame {
 		if (ent == selectedEntity)
 			return;
 
-		if (selectedEntity != null)
-			selectedEntity.handleSelectionLost();
+		if (selectedEntity != null) {
+			try {
+				selectedEntity.handleSelectionLost();
+			}
+			catch (Exception err) {
+				GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+			}
+		}
 
 		selectedEntity = ent;
 		RenderManager.setSelection(ent, canMakeLink);

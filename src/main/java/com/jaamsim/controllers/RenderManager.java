@@ -2226,7 +2226,12 @@ public class RenderManager implements DragSourceListener {
 		if (selectedEntity instanceof EditableText && ((EditableText) selectedEntity).isEditMode()) {
 			if (!rm.isSingleEntitySelected())
 				return false;
-			selectedEntity.handleKeyPressed(keyCode, keyChar, shift, control, alt);
+			try {
+				selectedEntity.handleKeyPressed(keyCode, keyChar, shift, control, alt);
+			}
+			catch (Exception err) {
+				GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+			}
 			RenderManager.redraw();
 			return true;
 		}
@@ -2302,8 +2307,12 @@ public class RenderManager implements DragSourceListener {
 			for (DisplayEntity ent : rm.getSelectedEntityList()) {
 				if (rm.getSelectedEntityList().contains(ent.getRelativeEntity()))
 					continue;
-				boolean b = ent.handleKeyPressed(keyCode, keyChar, shift, control, alt);
-				bool = bool || b;
+				try {
+					bool = bool || ent.handleKeyPressed(keyCode, keyChar, shift, control, alt);
+				}
+				catch (Exception err) {
+					GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+				}
 			}
 			return bool;
 		}
@@ -2313,7 +2322,12 @@ public class RenderManager implements DragSourceListener {
 		if (keyCode != KeyEvent.VK_LEFT && keyCode != KeyEvent.VK_RIGHT
 				&& keyCode != KeyEvent.VK_UP && keyCode != KeyEvent.VK_DOWN) {
 			for (GameEntity gEnt : GUIFrame.getJaamSimModel().getClonesOfIterator(GameEntity.class)) {
-				bool = bool || gEnt.handleKeyPressed(keyCode, keyChar, shift, control, alt);
+				try {
+					bool = bool || gEnt.handleKeyPressed(keyCode, keyChar, shift, control, alt);
+				}
+				catch (Exception err) {
+					GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+				}
 			}
 		}
 		return bool;
@@ -2331,7 +2345,12 @@ public class RenderManager implements DragSourceListener {
 		final boolean alt = e.isAltDown();
 		ArrayList<DisplayEntity> list = new ArrayList<>(rm.getSelectedEntityList());
 		for (DisplayEntity ent : list) {
-			ent.handleKeyReleased(keyCode, keyChar, shift, control, alt);
+			try {
+				ent.handleKeyReleased(keyCode, keyChar, shift, control, alt);
+			}
+			catch (Exception err) {
+				GUIFrame.getInstance().invokeErrorDialogBox("User Error", err.getMessage());
+			}
 		}
 	}
 

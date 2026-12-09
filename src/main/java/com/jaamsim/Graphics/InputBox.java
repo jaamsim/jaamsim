@@ -19,10 +19,8 @@ package com.jaamsim.Graphics;
 
 import com.jaamsim.Commands.KeywordCommand;
 import com.jaamsim.basicsim.Entity;
-import com.jaamsim.basicsim.GUIListener;
 import com.jaamsim.input.Input;
 import com.jaamsim.input.InputCallback;
-import com.jaamsim.input.InputErrorException;
 import com.jaamsim.input.Keyword;
 import com.jaamsim.input.KeywordIndex;
 import com.jaamsim.input.KeywordInput;
@@ -61,16 +59,10 @@ public class InputBox extends TextBasics {
 			super.acceptEdits();
 			return;
 		}
-		try {
-			KeywordIndex kw = KeywordIndex.formatInput(target.getValue(), getText());
-			getJaamSimModel().storeAndExecute(new KeywordCommand(target.getTargetEntity(), kw));
-			super.acceptEdits();
-		}
-		catch (InputErrorException e) {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", e.getMessage());
-		}
+
+		KeywordIndex kw = KeywordIndex.formatInput(target.getValue(), getText());
+		getJaamSimModel().storeAndExecute(new KeywordCommand(target.getTargetEntity(), kw));
+		super.acceptEdits();
 	}
 
 	@Override

@@ -23,7 +23,7 @@ import com.jaamsim.BooleanProviders.BooleanProvInput;
 import com.jaamsim.ColourProviders.ColourProvInput;
 import com.jaamsim.DisplayModels.TextModel;
 import com.jaamsim.Samples.SampleInput;
-import com.jaamsim.basicsim.GUIListener;
+import com.jaamsim.basicsim.ErrorException;
 import com.jaamsim.controllers.RenderManager;
 import com.jaamsim.input.ColourInput;
 import com.jaamsim.input.Input;
@@ -162,10 +162,7 @@ public abstract class TextBasics extends AbstractShape implements TextEntity, Ed
 
 		// If in edit mode, the apply the keystroke to the text
 		if (keyChar == '\'') {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", Input.INP_ERR_QUOTE);
-			return true;
+			throw new ErrorException(Input.INP_ERR_QUOTE);
 		}
 		int result = editableText.handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
 		if (result == EditableText.ACCEPT_EDITS) {

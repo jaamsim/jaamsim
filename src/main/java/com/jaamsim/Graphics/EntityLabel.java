@@ -18,7 +18,6 @@
 package com.jaamsim.Graphics;
 
 import com.jaamsim.basicsim.Entity;
-import com.jaamsim.basicsim.GUIListener;
 import com.jaamsim.basicsim.JaamSimModel;
 import com.jaamsim.input.EntityInput;
 import com.jaamsim.input.Input;
@@ -150,9 +149,6 @@ public class EntityLabel extends TextBasics {
 
 	@Override
 	public void acceptEdits() {
-		GUIListener gui = getJaamSimModel().getGUIListener();
-		if (gui == null)
-			return;
 		try {
 			// Rename both the target entity and the label
 			Entity ent = getTarget();
@@ -162,7 +158,7 @@ public class EntityLabel extends TextBasics {
 		}
 		catch (Exception e) {
 			cancelEdits();
-			gui.invokeErrorDialogBox("Input Error", e.getMessage());
+			throw e;
 		}
 	}
 

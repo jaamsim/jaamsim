@@ -1245,12 +1245,7 @@ public class DisplayEntity extends Entity implements DragAndDropable {
 			GUIListener gui = getJaamSimModel().getGUIListener();
 			if (gui == null)
 				return;
-			try {
-				gui.deleteEntity(this);
-			}
-			catch (ErrorException e) {
-				gui.invokeErrorDialogBox("User Error", e.getMessage());
-			}
+			gui.deleteEntity(this);
 		}
 	}
 

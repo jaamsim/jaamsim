@@ -22,10 +22,8 @@ import com.jaamsim.Graphics.TextBasics;
 import com.jaamsim.Samples.SampleInput;
 import com.jaamsim.Samples.SampleProvider;
 import com.jaamsim.basicsim.Entity;
-import com.jaamsim.basicsim.GUIListener;
 import com.jaamsim.input.Input;
 import com.jaamsim.input.InputCallback;
-import com.jaamsim.input.InputErrorException;
 import com.jaamsim.input.Keyword;
 import com.jaamsim.input.KeywordIndex;
 import com.jaamsim.input.UnitTypeInput;
@@ -99,12 +97,6 @@ public class InputValue extends TextBasics implements SampleProvider {
 			KeywordIndex kw = KeywordIndex.formatInput(valInput.getKeyword(), getText());
 			getJaamSimModel().storeAndExecute(new KeywordCommand(this, kw));
 			super.acceptEdits();
-		}
-		catch (InputErrorException e) {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", e.getMessage());
-
 		}
 		finally {
 			suppressUpdate = false;

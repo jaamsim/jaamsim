@@ -26,7 +26,7 @@ import com.jaamsim.DisplayModels.TextModel;
 import com.jaamsim.Samples.SampleInput;
 import com.jaamsim.StringProviders.StringProvInput;
 import com.jaamsim.basicsim.Entity;
-import com.jaamsim.basicsim.GUIListener;
+import com.jaamsim.basicsim.ErrorException;
 import com.jaamsim.controllers.RenderManager;
 import com.jaamsim.datatypes.IntegerVector;
 import com.jaamsim.input.ColourInput;
@@ -232,14 +232,7 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 	private void acceptEdits() {
 		editableText.acceptEdits();
 		KeywordIndex kw = KeywordIndex.formatArgs("Format", getText());
-		try {
-			getJaamSimModel().storeAndExecute(new KeywordCommand(this, kw));
-		}
-		catch (Exception e) {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", e.getMessage());
-		}
+		getJaamSimModel().storeAndExecute(new KeywordCommand(this, kw));
 	}
 
 	private void cancelEdits() {
@@ -307,10 +300,7 @@ public class OverlayText extends OverlayEntity implements TextEntity, EditableTe
 
 		// If in edit mode, the apply the keystroke to the text
 		if (keyChar == '\'') {
-			GUIListener gui = getJaamSimModel().getGUIListener();
-			if (gui != null)
-				gui.invokeErrorDialogBox("Input Error", Input.INP_ERR_QUOTE);
-			return true;
+			throw new ErrorException(Input.INP_ERR_QUOTE);
 		}
 		int result = editableText.handleEditKeyPressed(keyCode, keyChar, shift, control, alt);
 		if (result == ACCEPT_EDITS) {
