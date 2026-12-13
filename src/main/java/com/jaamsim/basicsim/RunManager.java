@@ -234,18 +234,34 @@ public class RunManager {
 
 					// Are there any runs with errors
 					ArrayList<SimRun> errorRuns = getErrorRuns();
-					if (GUIFrame.getInstance() != null && !errorRuns.isEmpty()) {
+					if (GUIFrame.getInstance() == null)
+						return;
+
+					if (!errorRuns.isEmpty()) {
+						if (getNumberOfRuns() == 1) {
+							SimRun singleRun = errorRuns.get(0);
+							GUIFrame.invokeErrorDialog("Runtime Error",
+									singleRun.err_source,
+									singleRun.err_pos,
+									"JaamSim has detected the following runtime error condition:",
+									singleRun.getErrorMessage(),
+									String.format("Time = %.6f seconds%n%n"
+											+ "Programmers can find more information by opening the Log Viewer.%n"
+											+ "The simulation run must be reset to zero simulation time before it "
+											+ "can be restarted.", singleRun.err_seconds));
+							return;
+						}
 						StringBuilder sb = new StringBuilder();
 						for (SimRun r : errorRuns) {
 							sb.append(String.format("replication %s of scenario %s%n",
 									r.getReplicationNumber(), r.getScenario().getScenarioNumber()));
+
 						}
 						GUIFrame.invokeErrorDialog("Runtime Error",
 								"Runtime errors occured in the following simulation runs:",
 								sb.toString(),
 								"More information can be found in the Log Viewer.");
 					}
-					return;
 				}
 			}
 		}

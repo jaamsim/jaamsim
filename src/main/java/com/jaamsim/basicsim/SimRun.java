@@ -19,6 +19,7 @@ package com.jaamsim.basicsim;
 import java.util.ArrayList;
 
 import com.jaamsim.events.EventTraceListener;
+import com.jaamsim.input.InputErrorException;
 
 /**
  * An individual run for a simulation model.
@@ -33,6 +34,9 @@ public class SimRun implements RunListener {
 	private ArrayList<String> runOutputStrings;
 	private ArrayList<String> runParameterStrings;
 	private String errorMessage;
+	double err_seconds = 0.0d;
+	String err_source = "";
+	int err_pos = -1;
 
 	/**
 	 * Constructs a SimRun object for the given scenario and replications numbers.
@@ -106,13 +110,15 @@ public class SimRun implements RunListener {
 		sm.logStackTrace(rootCause);
 		sm.logMessage("");
 
-		if (!sm.isMultipleRuns()) {
-			GUIListener gui = sm.getGUIListener();
-			if (gui != null)
-				gui.gui_handleError(sm, t);
-			return;
+		err_seconds = simTime;
+		if (t instanceof InputErrorException) {
+			err_source = ((InputErrorException) t).source;
+			err_pos = ((InputErrorException) t).position;
 		}
-
+		if (t instanceof ErrorException) {
+			err_source = ((ErrorException) t).source;
+			err_pos = ((ErrorException) t).position;
+		}
 		runParameterStrings = sm.getSimulation().getRunParameterStrings(simTime);
 		errorMessage = t.getMessage();
 		if (errorMessage == null)

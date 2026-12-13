@@ -4496,33 +4496,6 @@ public class GUIFrame extends OSFixJFrame implements GUIListener {
 		updateForSimulationState();
 	}
 
-	@Override
-	public void gui_handleError(JaamSimModel sm, Throwable t) {
-		String msg = t.getLocalizedMessage();
-		if (msg == null)
-			msg = "null";
-		String source = "";
-		int pos = -1;
-		if (t instanceof InputErrorException) {
-			source = ((InputErrorException) t).source;
-			pos = ((InputErrorException) t).position;
-		}
-		if (t instanceof ErrorException) {
-			source = ((ErrorException) t).source;
-			pos = ((ErrorException) t).position;
-		}
-		double simTime = sm.getSimTime();
-		GUIFrame.invokeErrorDialog("Runtime Error",
-				source,
-				pos,
-				"JaamSim has detected the following runtime error condition:",
-				msg,
-				String.format("Time = %.6f seconds%n%n"
-						+ "Programmers can find more information by opening the Log Viewer.%n"
-						+ "The simulation run must be reset to zero simulation time before it "
-						+ "can be restarted.", simTime));
-	}
-
 	/**
 	 * Loads the default configuration file.
 	 */
