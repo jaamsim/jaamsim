@@ -120,7 +120,7 @@ public class SimRun implements RunListener {
 			err_pos = ((ErrorException) t).position;
 		}
 		runParameterStrings = sm.getSimulation().getRunParameterStrings(simTime);
-		errorMessage = t.getMessage();
+		errorMessage = t.getLocalizedMessage();
 		if (errorMessage == null)
 			errorMessage = "";
 		scen.runEnded(this);
