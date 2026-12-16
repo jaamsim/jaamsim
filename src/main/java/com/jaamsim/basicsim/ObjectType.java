@@ -98,13 +98,9 @@ public class ObjectType extends Entity implements DragAndDropable {
 	static final InputCallback javaclassCallback = new InputCallback() {
 		@Override
 		public void callback(Entity ent, Input<?> inp) {
-			((ObjectType)ent).updatejavaclassCallback();
+			ent.getJaamSimModel().addObjectType((ObjectType)ent);
 		}
 	};
-
-	void updatejavaclassCallback() {
-		getJaamSimModel().addObjectType(this);
-	}
 
 	static final InputCallback displaymodelCallback = new InputCallback() {
 		@Override
