@@ -154,10 +154,10 @@ public class OutputHandle extends ValueHandle {
 			ret = (T)outputInfo.method.invoke(ent, simTime);
 		}
 		catch (InvocationTargetException ex) {
-			throw new ErrorException(ex.getTargetException());
+			throw new ErrorException(ent, ex.getTargetException());
 		}
 		catch (IllegalAccessException | ClassCastException ex) {
-			throw new ErrorException(ex);
+			throw new ErrorException(ent, ex);
 		}
 		return ret;
 	}

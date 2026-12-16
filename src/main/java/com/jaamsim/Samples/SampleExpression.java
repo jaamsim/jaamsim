@@ -73,7 +73,7 @@ public class SampleExpression implements SampleProvider {
 			ret = res.value;
 		}
 		catch(ExpError e) {
-			throw new ErrorException(e);
+			throw new ErrorException(thisEnt, e);
 		}
 		return ret;
 	}
